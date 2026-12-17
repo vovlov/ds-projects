@@ -4,9 +4,9 @@
 
 ML portfolio: 10 production-grade projects. Unique package names per project (churn/, rag/, ner/, etc.).
 
-## CI Status: 11/11 GREEN
+## Session and verification
 
-All test jobs pass in GitHub Actions.
+Resume the accepted task from the current branch, diff and last verified step. Check CI for the exact revision before reporting success. Report the tested projects and skipped checks separately.
 
 ## Package Layout
 
@@ -23,14 +23,14 @@ Each project uses a unique package name instead of generic `src/`:
 - `10-data-quality-platform/quality/`
 
 ## Platform
-- **macOS x86_64** — PyTorch doesn't install natively
-- **Workaround:** Docker training via `scripts/train_all.Dockerfile`
+
+Check the target architecture and available packages before training. The Docker training recipe is in `scripts/train_all.Dockerfile`.
 
 ## Development
 
 ```bash
 uv sync --all-extras          # install everything
-make test                     # all 185 tests
+make test                     # project tests
 make lint                     # ruff check + format
 ./scripts/run_tests.sh 04-graph-fraud-detection  # single project
 ```
